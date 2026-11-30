@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TileNotes – Gizlilik Politikası</title>
+  <meta name="description" content="TileNotes Android uygulamasının gizlilik politikası: cihazınızda ne tutulur, hesabınıza ne eşitlenir ve nasıl silinir.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+  <a class="lang" href="./" hreflang="en" lang="en">English</a>
+  <h1>TileNotes Gizlilik Politikası</h1>
+  <p class="meta">Yürürlük tarihi: 30 Kasım 2026</p>
+
+  <p>TileNotes, KocerLabs'ın Android için not uygulamasıdır. Uygulamayı hesapsız kullanıp notlarınızı yalnızca cihazınızda tutabilir ya da Google ile giriş yapıp notlarınızı TileNotes sunucusu üzerinden cihazlarınız arasında eşitleyebilirsiniz.</p>
+
+  <h2>Kısaca</h2>
+
+  <ul>
+    <li><strong>Hesap olmadan</strong> notlarınız cihazınızda kalır ve hiçbir yere gönderilmez.</li>
+    <li><strong>Hesapla</strong> notlarınız, listeleriniz, etiketleriniz, hatırlatıcılarınız ve ekleriniz (fotoğraflar, çizimler, ses kayıtları) eşitlenebilmeleri için TileNotes sunucusunda saklanır. Yalnızca uygulamayı size sunmak için kullanılır.</li>
+    <li>TileNotes, sorunların düzeltilebilmesi için Firebase Crashlytics'e <strong>çökme raporları</strong> gönderir. Bu raporlar notlarınızı asla içermez.</li>
+    <li>TileNotes'ta <strong>reklam, reklam kimliği ve kullanım istatistiği yoktur</strong>. Geliştirici verilerinizi asla satmaz ya da paylaşmaz.</li>
+    <li><strong>Hesabınızı ve tüm verilerini</strong> istediğiniz an uygulamadan silebilirsiniz.</li>
+  </ul>
+
+  <h2>Google ile giriş</h2>
+
+  <p>Giriş yapmak isteğe bağlıdır ve Google ile girişi kullanır. Giriş yaptığınızda sunucu Google'dan şunları alır ve saklar:</p>
+
+  <ul>
+    <li>e-posta adresiniz ve adınız (Google'da ad yoksa e-postanızın @ işaretinden önceki kısmı);</li>
+    <li>Google hesap kimliğiniz ve Google profil fotoğrafınızın bağlantısı;</li>
+    <li>Google'ın TileNotes için verdiği giriş belirteci.</li>
+  </ul>
+
+  <p>Sunucu, giriş yapılan her cihaz için bir oturum tutar. Oturum, açıldığı IP adresini ve uygulama sürüm bilgisini (user agent) içerir. Kullanılmayan oturumlar 90 günün sonunda geçersiz olur. Telefonunuzda oturum anahtarı Android Keystore ile şifrelenir.</p>
+
+  <h2>Hesabınıza eşitlenenler</h2>
+
+  <p>Giriş yaptığınızda aşağıdakiler TileNotes sunucusunda ve giriş yaptığınız her cihazda saklanır:</p>
+
+  <ul>
+    <li><strong>Notlar ve listeler</strong>: başlık, metin, liste maddeleri ve işaretli olup olmadıkları, renk, arka plan, sabitlenme, arşiv ve çöp durumu, oluşturulma ve düzenlenme zamanı.</li>
+    <li><strong>Etiketler</strong> ve hangi notlarda oldukları.</li>
+    <li><strong>Hatırlatıcılar</strong>: zamanı, saat dilimi ve tekrar kuralı. Hatırlatıcılar her cihazda ayrıca kurulur, bu yüzden internet olmadan da çalar.</li>
+    <li><strong>Ekler</strong>: eklediğiniz fotoğraflar (kamera uygulamasından ya da fotoğraf seçiciden), çizimler ve ses kayıtları. Dosyalar gizli bir depoda tutulur ve yalnızca 15 dakika içinde geçersiz olan bağlantılarla erişilir.</li>
+    <li><strong>Cihaz kaydı</strong>: sunucunun diğer cihazlarınıza bir şeyin değiştiğini haber verebilmesi için her cihazın Firebase Cloud Messaging belirteci. Bu mesajlar not içeriği taşımaz ve ekranda bir şey göstermez.</li>
+  </ul>
+
+  <p>Notlarınız uçtan uca şifreli değildir: farklı cihazlarda yapılan düzenlemeleri birleştirebilmesi için sunucu notları teknik olarak okuyabilir. Notlarınız size geri eşitlemekten başka hiçbir şey için kullanılmaz ve geliştirici notlarınıza bakmaz.</p>
+
+  <p>Giriş yaptığınızda TileNotes, cihazda zaten bulunan notların hesabınıza mı taşınacağını yoksa yalnızca bu cihazda mı kalacağını sorar. Çıkış yapmak o hesabın notlarını, dosyalarını ve hatırlatıcılarını cihazdan kaldırır. Bunlar hesabınızda kalır.</p>
+
+  <h2>Çökme raporları (Firebase Crashlytics)</h2>
+
+  <p>TileNotes çöktüğünde ya da bir hatayla karşılaştığında uygulama, Google Firebase Crashlytics'e bir rapor gönderir. Rapor şunları içerir: hatanın teknik ayrıntıları ve uygulamanın son uyarı mesajları, uygulama sürümü, cihaz modeli, Android sürümü ve benzeri cihaz durumu, Firebase'in oluşturduğu rastgele bir kurulum kimliği. Raporlar notlarınızı, eklerinizi, e-posta adresinizi ya da hesap kimliğinizi asla içermez. 90 gün saklanır ve yalnızca hataları bulup düzeltmek için kullanılır.</p>
+
+  <h2>Sunucu ve verileri işleyenler</h2>
+
+  <ul>
+    <li>TileNotes sunucusunu geliştirici işletir. Notlar ve hesap verileri sunucunun veritabanında, ekler ise gizli dosya deposunda tutulur.</li>
+    <li>Tüm trafik şifrelidir (HTTPS) ve sunucuyu koruyan, aktarım sırasında bağlantıları gören <strong>Cloudflare</strong> üzerinden geçer.</li>
+    <li>Sunucu kayıtları her istek için çağrılan adresi, yanıt durumunu ve IP adresini tutar. İstek içeriğini ve giriş belirteçlerini asla tutmaz. Kayıtlar belirli bir boyutu aşınca yenisiyle değiştirilir ve yalnızca hizmeti çalışır ve güvenli tutmak için kullanılır. Kötüye kullanımı önlemek için IP adresi ve hesap başına istek sayısı kısa süreler için sınırlanır.</li>
+    <li>Giriş, Firebase Cloud Messaging ve Crashlytics hizmetlerini, Google'ın Firebase koşulları kapsamında <strong>Google</strong> sağlar: <a href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a>.</li>
+  </ul>
+
+  <p>Veriler, ABD de dahil olmak üzere bulunduğunuz ülkenin dışında işlenebilir.</p>
+
+  <h2>Veriler ne kadar tutulur</h2>
+
+  <ul>
+    <li>Hesap verileriniz hesabınız olduğu sürece tutulur.</li>
+    <li>Çöp kutusundaki notlar 30 gün sonra silinir. Bir not kalıcı olarak silindiğinde başlığı ve metni hemen silinir. Diğer cihazlarınızın da onu silebilmesi için tutulan, notun var olduğuna dair küçük bir kayıt 90 gün sonra kaldırılır. Silinen ek dosyaları birkaç saat içinde depodan kaldırılır.</li>
+    <li>Sunucunun veritabanı her gün yedeklenir. Bu yüzden silinen veriler, yedekler yenileriyle değişene kadar sınırlı bir süre yedeklerde kalabilir.</li>
+  </ul>
+
+  <h2>Hesabınızı silmek</h2>
+
+  <p><em>Ayarlar → Hesabı ve tüm verileri sil</em> bölümünden hesabınızı silebilirsiniz. Tüm cihazlarda hemen oturumunuz kapanır, notlarınız ve dosyalarınız cihazlarınızdan kaldırılır. 14 gün içinde yeniden giriş yaparsanız silmeyi iptal edebilirsiniz. 14 günün sonunda hesabınız, notlarınız, listeleriniz, etiketleriniz, hatırlatıcılarınız, cihaz kayıtlarınız, oturumlarınız ve ek dosyalarınız sunucudan kalıcı olarak silinir. Eski oturum anahtarlarınızın engelli kalmasını sağlayan tek yönlü özetleri yaklaşık 30 gün sonra kaldırılır.</p>
+
+  <p>Silme ya da verilerinizin bir kopyası için e-postayla da başvurabilirsiniz (aşağıdaki İletişim bölümüne bakın).</p>
+
+  <h2>Cihazınızda</h2>
+
+  <ul>
+    <li>Notlar, ekler, hatırlatıcılar ve ayarlar uygulamanın gizli deposunda tutulur. TileNotes'u kaldırmak ya da depolamasını temizlemek bunları cihazdan siler.</li>
+    <li>Android yedeklemesi açıksa Android, TileNotes'un notlarını, eklerini ve ayarlarını sizin cihaz yedeğinize ekleyebilir. Giriş oturumu anahtarı yedeğe girmez. Bu yedeği Android ve Google hesabınız yönetir, geliştirici erişemez.</li>
+    <li>Ana ekran widget'ları seçtiğiniz notları ana ekranınızda gösterir.</li>
+  </ul>
+
+  <h2>İzinler</h2>
+
+  <ul>
+    <li><strong>Mikrofon</strong>: yalnızca sesli not kaydederken. İlk kayıtta sorulur.</li>
+    <li><strong>Bildirimler, alarmlar ve açılışta başlama</strong>: hatırlatıcılarınızı, cihaz yeniden başlatıldıktan sonra da, doğru zamanda göstermek için.</li>
+    <li><strong>İnternet</strong>: giriş yapmak, eşitlemek ve çökme raporu göndermek için.</li>
+  </ul>
+
+  <p>TileNotes kamera, konum, kişiler ya da depolama izni istemez. Fotoğraflar kamera uygulamanızdan ya da sistemin fotoğraf seçicisinden gelir ve yalnızca seçtiğiniz fotoğraflar eklenir.</p>
+
+  <h2>Haklarınız</h2>
+
+  <p>Tüm notlarınızı uygulamada görebilir, düzenleyebilir, istediğinizi silebilir ve hesabınızı istediğiniz an silebilirsiniz. Verilerinize erişim, kopya, düzeltme ya da silme gibi başka talepleriniz için aşağıdaki adresten geliştiriciye ulaşın.</p>
+
+  <h2>Çocuklar</h2>
+
+  <p>TileNotes 13 yaş ve üzeri kişiler içindir. 13 yaşından küçük çocuklara yönelik değildir ve onlardan bilerek veri toplamaz. 13 yaşından küçük bir çocuğun hesap açtığını düşünüyorsanız geliştiriciye ulaşın, hesap silinir.</p>
+
+  <h2>Değişiklikler</h2>
+
+  <p>Bu politika değişirse yeni sürüm, yeni bir yürürlük tarihiyle burada yayımlanır.</p>
+
+  <h2>İletişim</h2>
+
+  <p>Bu politikayla ilgili soru ve talepler için: kocerlabs@gmail.com</p>
+
+  <footer>TileNotes · <a href="../">Tüm gizlilik politikaları</a></footer>
+</main>
+</body>
+</html>
